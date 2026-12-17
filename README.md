@@ -3,16 +3,33 @@
 [![Laravel 10.x](https://img.shields.io/badge/Laravel-10.x-red.svg)](https://laravel.com/docs/10.x)
 [![Laravel 11.x](https://img.shields.io/badge/Laravel-11.x-red.svg)](https://laravel.com/docs/11.x)
 [![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/docs/12.x)
+[![Laravel 13.x](https://img.shields.io/badge/Laravel-13.x-red.svg)](https://laravel.com/docs/13.x)
 
-[![Latest Stable Version](http://poser.pugx.org/ahinest/laraveladvertising/v)](https://packagist.org/packages/ahinest/laraveladvertising)
-[![Total Downloads](http://poser.pugx.org/ahinest/laraveladvertising/downloads)](https://packagist.org/packages/ahinest/laraveladvertising)
-[![License](http://poser.pugx.org/ahinest/laraveladvertising/license)](https://packagist.org/packages/ahinest/laraveladvertising)
+[![CI](https://github.com/ahinest-labs/laravel-advertising/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ahinest-labs/laravel-advertising/actions/workflows/tests.yml)
+[![Latest stable version](https://img.shields.io/packagist/v/ahinest/laravel-advertising)](https://packagist.org/packages/ahinest/laravel-advertising)
+[![Total downloads](https://img.shields.io/packagist/dt/ahinest/laravel-advertising)](https://packagist.org/packages/ahinest/laravel-advertising)
+[![License](https://img.shields.io/github/license/ahinest-labs/laravel-advertising)](https://github.com/ahinest-labs/laravel-advertising/blob/main/LICENSE.md)
 
-## User guide:
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/J-E-L-E-Dev/laravel-advertising)
-[![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/J-E-L-E-Dev/laravel-advertising/blob/main/README.es.md)
+## User guide
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ahinest-labs/laravel-advertising)
+[![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/ahinest-labs/laravel-advertising/blob/main/README.es.md)
 
 Laravel package for managing advertising categories, resources, containers and advertisements.
+
+## Compatibility
+
+The package requires PHP `^8.1`. The Laravel version determines the effective minimum.
+
+| Laravel | Minimum PHP | PHP in GitHub Actions |
+| --- | --- | --- |
+| 10.x | 8.1 | 8.1, 8.2, 8.3 |
+| 11.x | 8.2 | 8.2, 8.3, 8.4 |
+| 12.x | 8.2 | 8.2, 8.3, 8.4, 8.5 |
+| 13.x | 8.3 | 8.3, 8.4, 8.5 |
+
+Laravel 13 support is available starting with [v1.1.0](CHANGELOG.md).
+
+**Security.** Laravel 10 and 11 remain supported for backward compatibility. Both branches have known security advisories.
 
 ## Installation
 
@@ -24,6 +41,17 @@ php artisan advertising:seed-categories
 ```
 
 Laravel discovers the package automatically. By default it creates `advertising_*` tables and exposes `GET /advertising/{slug}`. Configuration lets you change routes, disk, tables, models and field aliases.
+
+## Package tests
+
+From the repository root, use PHP 8.3 with `pdo_sqlite` and `fileinfo` to test Laravel 13. The suite uses in-memory SQLite and fake storage disks.
+
+```bash
+composer install
+composer test
+```
+
+Only Laravel 10 and 11 jobs apply [per-advisory exceptions](.github/legacy-advisories.php) during dependency resolution in CI. Laravel 10 also requires Carbon 2. The advisories remain visible in `composer audit`.
 
 ## Domain
 
@@ -279,15 +307,15 @@ The package uses `Ahinest\LaravelAdvertising\Constants\ModelName` instead of int
 
 Package responses automatically follow Laravel's active locale (`app()->getLocale()`). Internally every message uses an English key, so when no translation exists for the active locale, Laravel returns the English message as the fallback.
 
-The package already includes Spanish translations and loads them automatically. With `APP_LOCALE=es`, for example, `Category created.` is returned as `CategorÃ­a creada.`. With `APP_LOCALE=en`, it is returned as `Category created.`.
+The package already includes Spanish translations and loads them automatically. With `APP_LOCALE=es`, for example, `Category created.` is returned as `Categoría creada.`. With `APP_LOCALE=en`, it is returned as `Category created.`.
 
 To use any other language, add the English key and its translation to your application's language JSON file. For example, in `lang/fr.json`:
 
 ```json
 {
-    "Category created.": "CatÃ©gorie crÃ©Ã©e.",
-    "Resource created.": "Ressource crÃ©Ã©e.",
-    "The request is incorrect or incomplete; review the allowed fields.": "La requÃªte est incorrecte ou incomplÃ¨te ; vÃ©rifiez les champs autorisÃ©s."
+    "Category created.": "Catégorie créée.",
+    "Resource created.": "Ressource créée.",
+    "The request is incorrect or incomplete; review the allowed fields.": "La requête est incorrecte ou incomplète ; vérifiez les champs autorisés."
 }
 ```
 

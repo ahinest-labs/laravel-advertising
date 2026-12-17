@@ -3,16 +3,33 @@
 [![Laravel 10.x](https://img.shields.io/badge/Laravel-10.x-red.svg)](https://laravel.com/docs/10.x)
 [![Laravel 11.x](https://img.shields.io/badge/Laravel-11.x-red.svg)](https://laravel.com/docs/11.x)
 [![Laravel 12.x](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com/docs/12.x)
+[![Laravel 13.x](https://img.shields.io/badge/Laravel-13.x-red.svg)](https://laravel.com/docs/13.x)
 
-[![Latest Stable Version](http://poser.pugx.org/ahinest/laraveladvertising/v)](https://packagist.org/packages/ahinest/laraveladvertising)
-[![Total Downloads](http://poser.pugx.org/ahinest/laraveladvertising/downloads)](https://packagist.org/packages/ahinest/laraveladvertising)
-[![License](http://poser.pugx.org/ahinest/laraveladvertising/license)](https://packagist.org/packages/ahinest/laraveladvertising)
+[![CI](https://github.com/ahinest-labs/laravel-advertising/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ahinest-labs/laravel-advertising/actions/workflows/tests.yml)
+[![Última versión estable](https://img.shields.io/packagist/v/ahinest/laravel-advertising)](https://packagist.org/packages/ahinest/laravel-advertising)
+[![Descargas totales](https://img.shields.io/packagist/dt/ahinest/laravel-advertising)](https://packagist.org/packages/ahinest/laravel-advertising)
+[![Licencia](https://img.shields.io/github/license/ahinest-labs/laravel-advertising)](https://github.com/ahinest-labs/laravel-advertising/blob/main/LICENSE.md)
 
-## Guía de usuario:
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/J-E-L-E-Dev/laravel-advertising)
-[![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/J-E-L-E-Dev/laravel-advertising/blob/main/README.es.md)
+## Guía de usuario
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ahinest-labs/laravel-advertising)
+[![es](https://img.shields.io/badge/lang-es-yellow.svg)](https://github.com/ahinest-labs/laravel-advertising/blob/main/README.es.md)
 
 Paquete Laravel para administrar categorías, recursos, contenedores y anuncios publicitarios.
+
+## Compatibilidad
+
+El paquete requiere PHP `^8.1`. La versión de Laravel determina el mínimo efectivo.
+
+| Laravel | PHP mínimo | PHP en GitHub Actions |
+| --- | --- | --- |
+| 10.x | 8.1 | 8.1, 8.2, 8.3 |
+| 11.x | 8.2 | 8.2, 8.3, 8.4 |
+| 12.x | 8.2 | 8.2, 8.3, 8.4, 8.5 |
+| 13.x | 8.3 | 8.3, 8.4, 8.5 |
+
+La compatibilidad con Laravel 13 está disponible desde [v1.1.0](CHANGELOG.es.md).
+
+**Seguridad.** Laravel 10 y 11 se mantienen por retrocompatibilidad. Ambas ramas tienen avisos de seguridad conocidos.
 
 ## Instalación
 
@@ -24,6 +41,17 @@ php artisan advertising:seed-categories
 ```
 
 Laravel descubre el paquete automáticamente. Por defecto crea tablas `advertising_*` y publica `GET /advertising/{slug}`. La configuración permite modificar ruta, disco, tablas, modelos y equivalencias de campos.
+
+## Pruebas del paquete
+
+Desde la raíz del repositorio, use PHP 8.3 con `pdo_sqlite` y `fileinfo` para probar Laravel 13. La suite usa SQLite en memoria y discos de prueba.
+
+```bash
+composer install
+composer test
+```
+
+Solo los trabajos de Laravel 10 y 11 aplican [excepciones por aviso](.github/legacy-advisories.php) al resolver dependencias en CI. Laravel 10 también requiere Carbon 2. Los avisos siguen visibles en `composer audit`.
 
 ## Dominio
 
@@ -277,17 +305,17 @@ El paquete utiliza `Ahinest\LaravelAdvertising\Constants\ModelName` en vez de ca
 
 ## Idioma de las respuestas
 
-Las respuestas del paquete siguen automÃ¡ticamente el idioma activo de Laravel (`app()->getLocale()`). Internamente cada mensaje usa una clave en inglÃ©s; por ello, cuando no existe una traducciÃ³n para el idioma activo, Laravel devuelve el mensaje en inglÃ©s como valor de respaldo.
+Las respuestas del paquete siguen automáticamente el idioma activo de Laravel (`app()->getLocale()`). Internamente cada mensaje usa una clave en inglés; por ello, cuando no existe una traducción para el idioma activo, Laravel devuelve el mensaje en inglés como valor de respaldo.
 
-El paquete ya incluye las traducciones espaÃ±olas y las carga de forma automÃ¡tica. Con `APP_LOCALE=es`, por ejemplo, `Category created.` se devuelve como `CategorÃ­a creada.`. Con `APP_LOCALE=en`, se devuelve `Category created.`.
+El paquete ya incluye las traducciones españolas y las carga de forma automática. Con `APP_LOCALE=es`, por ejemplo, `Category created.` se devuelve como `Categoría creada.`. Con `APP_LOCALE=en`, se devuelve `Category created.`.
 
-Para usar cualquier otro idioma, agregue en el JSON de idioma de su aplicaciÃ³n la clave inglesa y su traducciÃ³n. Por ejemplo, en `lang/fr.json`:
+Para usar cualquier otro idioma, agregue en el JSON de idioma de su aplicación la clave inglesa y su traducción. Por ejemplo, en `lang/fr.json`:
 
 ```json
 {
-    "Category created.": "CatÃ©gorie crÃ©Ã©e.",
-    "Resource created.": "Ressource crÃ©Ã©e.",
-    "The request is incorrect or incomplete; review the allowed fields.": "La requÃªte est incorrecte ou incomplÃ¨te ; vÃ©rifiez les champs autorisÃ©s."
+    "Category created.": "Catégorie créée.",
+    "Resource created.": "Ressource créée.",
+    "The request is incorrect or incomplete; review the allowed fields.": "La requête est incorrecte ou incomplète ; vérifiez les champs autorisés."
 }
 ```
 

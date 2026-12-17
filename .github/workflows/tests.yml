@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    name: Laravel ${{ matrix.laravel }} / PHP ${{ matrix.php }}
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: [10, 11, 12, 13]
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        exclude:
+          - { laravel: 10, php: '8.4' }
+          - { laravel: 10, php: '8.5' }
+          - { laravel: 11, php: '8.1' }
+          - { laravel: 11, php: '8.5' }
+          - { laravel: 12, php: '8.1' }
+          - { laravel: 13, php: '8.1' }
+          - { laravel: 13, php: '8.2' }
+        include:
+          - { laravel: 10, testbench: '^8.0', phpunit: '^10.5' }
+          - { laravel: 11, testbench: '^9.0', phpunit: '^11.5' }
+          - { laravel: 12, testbench: '^10.0', phpunit: '^11.5' }
+          - { laravel: 13, testbench: '^11.0', phpunit: '^12.5.8' }
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, fileinfo, pdo_sqlite
+          tools: composer:v2
+          coverage: none
+
+      - run: composer validate --strict
+
+      - name: Allow known legacy advisories for resolution only
+        if: matrix.laravel == 10 || matrix.laravel == 11
+        run: |
+          exceptions=$(php .github/legacy-advisories.php "${{ matrix.laravel }}")
+          composer config --json policy.advisories.ignore-id "$exceptions"
+
+      - name: Resolve test dependencies
+        run: |
+          composer update --prefer-dist --no-interaction --no-progress \
+            --with "laravel/framework:^${{ matrix.laravel }}.0" \
+            --with "orchestra/testbench:${{ matrix.testbench }}" \
+            --with "phpunit/phpunit:${{ matrix.phpunit }}"
+
+      - run: composer check-platform-reqs
+      - run: composer test
